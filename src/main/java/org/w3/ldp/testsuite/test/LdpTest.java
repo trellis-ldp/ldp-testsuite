@@ -211,7 +211,7 @@ public abstract class LdpTest {
 		Model model = ModelFactory.createDefaultModel();
 		Resource resource = model.createResource("",
 				model.createResource(DEFAULT_MODEL_TYPE));
-		resource.addProperty(RDF.type, model.createResource(LDP.RDFSource.stringValue()));
+		resource.addProperty(RDF.type, model.createResource(LDP.RDFSource.getURI()));
 		resource.addProperty(
 				model.createProperty("http://example.com/ns#severity"), "High");
 		resource.addProperty(DCTerms.title, "Another bug to test.");

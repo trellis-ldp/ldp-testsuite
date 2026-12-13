@@ -208,7 +208,7 @@ public abstract class RdfSourceTest extends CommonResourceTest {
 		assertTrue(
 				r.hasProperty(
 						RDF.type,
-						containerModel.createResource(LDP.RDFSource.stringValue())
+						containerModel.createResource(LDP.RDFSource.getURI())
 				),
 				"LDP-RS representation does not have rdf:type ldp:RDFSource");
 	}

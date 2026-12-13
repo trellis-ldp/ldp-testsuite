@@ -81,11 +81,11 @@ public class DirectContainerTest extends CommonContainerTest {
 				containsLinkHeader(
 						directContainer,
 						LINK_REL_TYPE,
-						LDP.DirectContainer.stringValue(),
+						LDP.DirectContainer.getURI(),
 						directContainer,
 						response
 				),
-				"LDP DirectContainers must advertise their LDP support by exposing a HTTP Link header with a URI matching <" + LDP.DirectContainer.stringValue() + "> and rel='type'");
+				"LDP DirectContainers must advertise their LDP support by exposing a HTTP Link header with a URI matching <" + LDP.DirectContainer.getURI() + "> and rel='type'");
 	}
 
 	@Test(
@@ -100,13 +100,13 @@ public class DirectContainerTest extends CommonContainerTest {
 	public void testUseMemberPredicate() throws URISyntaxException {
 		Model containerModel = getAsModel(directContainer);
 		Resource container = containerModel.getResource(directContainer);
-		if (container.hasProperty(containerModel.createProperty(LDP.isMemberOfRelation.stringValue()))) {
+		if (container.hasProperty(containerModel.createProperty(LDP.isMemberOfRelation.getURI()))) {
 			throw new SkipException(Thread.currentThread().getStackTrace()[1].getMethodName(),
 					"This test does not apply to containers using the ldp:isMemberOfRelation membership pattern.",
 					skipLog);
 		}
-		Resource hasMemberRelation = container.getPropertyResourceValue(containerModel.createProperty(LDP.hasMemberRelation.stringValue()));
-		assertEquals(LDP.member.stringValue(), hasMemberRelation.getURI(), "LDP Direct Containers should use the ldp:member predicate if "
+		Resource hasMemberRelation = container.getPropertyResourceValue(containerModel.createProperty(LDP.hasMemberRelation.getURI()));
+		assertEquals(LDP.member.getURI(), hasMemberRelation.getURI(), "LDP Direct Containers should use the ldp:member predicate if "
 				+ "there is no obvious predicate from the application vocabulary. You can disable this test using the 'testLdpMember' parameter in testng.xml.");
 	}
 
@@ -124,7 +124,7 @@ public class DirectContainerTest extends CommonContainerTest {
 	public void testMemberResourceTriple() throws URISyntaxException {
 		Model containerModel = getAsModel(directContainer);
 		Resource container = containerModel.getResource(directContainer);
-		Resource membershipResource = container.getPropertyResourceValue(containerModel.createProperty(LDP.membershipResource.stringValue()));
+		Resource membershipResource = container.getPropertyResourceValue(containerModel.createProperty(LDP.membershipResource.getURI()));
 		assertNotNull(membershipResource);
 	}
 
@@ -143,8 +143,8 @@ public class DirectContainerTest extends CommonContainerTest {
 	public void testMemberRelationOrIsMemberOfRelationTripleExists() throws URISyntaxException {
 		Model containerModel = getAsModel(directContainer);
 		Resource container = containerModel.getResource(directContainer);
-		Resource hasMemberRelation = container.getPropertyResourceValue(containerModel.createProperty(LDP.hasMemberRelation.stringValue()));
-		Resource isMemberOfRelation = container.getPropertyResourceValue(containerModel.createProperty(LDP.isMemberOfRelation.stringValue()));
+		Resource hasMemberRelation = container.getPropertyResourceValue(containerModel.createProperty(LDP.hasMemberRelation.getURI()));
+		Resource isMemberOfRelation = container.getPropertyResourceValue(containerModel.createProperty(LDP.isMemberOfRelation.getURI()));
 		if (hasMemberRelation == null) {
 			assertNotNull(isMemberOfRelation, "LDP DirectContainer must have either ldp:hasMemberRelation or ldp:isMemberOfRelation");
 		} else {
@@ -197,8 +197,8 @@ public class DirectContainerTest extends CommonContainerTest {
 						.get(directContainer);
 			Model containerModel = getResponse.as(Model.class, new RdfObjectMapper(directContainer));
 			Resource container = containerModel.getResource(directContainer);
-			Resource membershipResource = container.getPropertyResourceValue(containerModel.createProperty(LDP.membershipResource.stringValue()));
-			Resource hasMemberRelation = container.getPropertyResourceValue(containerModel.createProperty(LDP.hasMemberRelation.stringValue()));
+			Resource membershipResource = container.getPropertyResourceValue(containerModel.createProperty(LDP.membershipResource.getURI()));
+			Resource hasMemberRelation = container.getPropertyResourceValue(containerModel.createProperty(LDP.hasMemberRelation.getURI()));
 			assertNotNull(membershipResource);
 
 			if (hasMemberRelation != null) {
@@ -251,8 +251,8 @@ public class DirectContainerTest extends CommonContainerTest {
 			Model containerModel = getResponse.as(Model.class, new RdfObjectMapper(directContainer));
 
 			Resource container = containerModel.getResource(directContainer);
-			Resource membershipResource = container.getPropertyResourceValue(containerModel.createProperty(LDP.membershipResource.stringValue()));
-			Resource hasMemberRelation = container.getPropertyResourceValue(containerModel.createProperty(LDP.hasMemberRelation.stringValue()));
+			Resource membershipResource = container.getPropertyResourceValue(containerModel.createProperty(LDP.membershipResource.getURI()));
+			Resource hasMemberRelation = container.getPropertyResourceValue(containerModel.createProperty(LDP.hasMemberRelation.getURI()));
 			Resource isMemberOfRelation = null;
 			assertNotNull(membershipResource, MSG_MBRRES_NOTFOUND);
 
@@ -262,7 +262,7 @@ public class DirectContainerTest extends CommonContainerTest {
 						"The LDPC server must have a corresponding membership triple when an LDPR is added (hasMemberRelation).");
 			} else {
 				// Not if membership triple is not of form: (container, membership predicate, member), it may be the inverse.
-				isMemberOfRelation = container.getPropertyResourceValue(containerModel.createProperty(LDP.isMemberOfRelation.stringValue()));
+				isMemberOfRelation = container.getPropertyResourceValue(containerModel.createProperty(LDP.isMemberOfRelation.getURI()));
 				// Check the container for the triple.
 				if (!containerModel.contains(containerModel.getResource(location), containerModel.createProperty(isMemberOfRelation.getURI()), membershipResource)) {
 					List<Header> preferenceAppliedHeaders = getResponse.getHeaders().getList(PREFERNCE_APPLIED);
@@ -298,7 +298,7 @@ public class DirectContainerTest extends CommonContainerTest {
 						"The LDPC server must remove the corresponding membership triple when an LDPR is deleted (hasMemberRelation).");
 			} else {
 				// Not if membership triple is not of form: (container, membership predicate, member), it may be the inverse.
-				isMemberOfRelation = container.getPropertyResourceValue(containerModel.createProperty(LDP.isMemberOfRelation.stringValue()));
+				isMemberOfRelation = container.getPropertyResourceValue(containerModel.createProperty(LDP.isMemberOfRelation.getURI()));
 				assertFalse(containerModel.contains(containerModel.getResource(location), containerModel.createProperty(isMemberOfRelation.getURI()), membershipResource),
 						"The LDPC server must remove the corresponding membership triple when an LDPR is deleted (isMemberOfRelation).");
 			}
@@ -327,8 +327,8 @@ public class DirectContainerTest extends CommonContainerTest {
 
 	private boolean hasMembershipTriples(Model containerModel) {
 		Resource container = containerModel.getResource(directContainer);
-		Resource membershipResource = container.getPropertyResourceValue(containerModel.createProperty(LDP.membershipResource.stringValue()));
-		Resource hasMemberRelation = container.getPropertyResourceValue(containerModel.createProperty(LDP.hasMemberRelation.stringValue()));
+		Resource membershipResource = container.getPropertyResourceValue(containerModel.createProperty(LDP.membershipResource.getURI()));
+		Resource hasMemberRelation = container.getPropertyResourceValue(containerModel.createProperty(LDP.hasMemberRelation.getURI()));
 		assertNotNull(membershipResource, MSG_MBRRES_NOTFOUND);
 
 		// First verify the membership triples exist
@@ -337,7 +337,7 @@ public class DirectContainerTest extends CommonContainerTest {
 		}
 
 		// Not if membership triple is not of form: (container, membership predicate, member), it may be the inverse.
-		Resource isMemberOfRelation = container.getPropertyResourceValue(containerModel.createProperty(LDP.isMemberOfRelation.stringValue()));
+		Resource isMemberOfRelation = container.getPropertyResourceValue(containerModel.createProperty(LDP.isMemberOfRelation.getURI()));
 		return containerModel.contains(null, containerModel.createProperty(isMemberOfRelation.getURI()), membershipResource);
 	}
 
@@ -410,7 +410,7 @@ public class DirectContainerTest extends CommonContainerTest {
 		// Assumes the container is not empty.
 		checkPreferenceAppliedHeader(response);
 		assertTrue(hasMembershipTriples(model), "Container does not have membership triples");
-		assertFalse(model.contains(model.getResource(directContainer), model.createProperty(LDP.contains.stringValue())),
+		assertFalse(model.contains(model.getResource(directContainer), model.createProperty(LDP.contains.getURI())),
 				"Container has containment triples when minimal container was requested");
 	}
 

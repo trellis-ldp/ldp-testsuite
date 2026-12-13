@@ -154,7 +154,7 @@ public class NonRDFSourceTest extends CommonResourceTest {
 				.get(container)
 					.body().as(Model.class, new RdfObjectMapper(container));
 
-			assertTrue(model.contains(model.createResource(container), model.createProperty(LDP.contains.stringValue()), model.createResource(response.getHeader(LOCATION))));
+			assertTrue(model.contains(model.createResource(container), model.createProperty(LDP.contains.getURI()), model.createResource(response.getHeader(LOCATION))));
 		} finally {
 			buildBaseRequestSpecification().delete(response.getHeader(LOCATION));
 		}
@@ -277,7 +277,7 @@ public class NonRDFSourceTest extends CommonResourceTest {
 			Assert.assertTrue(containsLinkHeader(
 					location,
 					LINK_REL_TYPE,
-					LDP.NonRDFSource.stringValue(),
+					LDP.NonRDFSource.getURI(),
 					location,
 					getResponse
 			));

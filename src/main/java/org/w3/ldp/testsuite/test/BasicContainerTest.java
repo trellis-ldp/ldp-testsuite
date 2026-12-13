@@ -74,13 +74,13 @@ public class BasicContainerTest extends CommonContainerTest {
 				containsLinkHeader(
 						basicContainer,
 						LINK_REL_TYPE,
-						LDP.BasicContainer.stringValue(),
+						LDP.BasicContainer.getURI(),
 						basicContainer,
 						response
 				),
 				"LDP BasicContainers must advertise their LDP support by exposing " +
 						"a HTTP Link header with a URI matching <"
-						+ LDP.BasicContainer.stringValue() + "> and rel='type'"
+						+ LDP.BasicContainer.getURI() + "> and rel='type'"
 		);
 	}
 
