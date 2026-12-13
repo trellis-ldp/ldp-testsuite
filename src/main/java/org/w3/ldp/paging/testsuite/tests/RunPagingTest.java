@@ -4,8 +4,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 import org.apache.commons.cli.Options;
-import org.apache.log4j.Level;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.Level;
+import org.apache.logging.log4j.core.config.Configurator;
 import org.testng.xml.XmlClass;
 import org.w3.ldp.testsuite.LdpTestSuite;
 
@@ -14,7 +14,7 @@ public class RunPagingTest {
 	private static Options options = new Options();
 	
 	public static void main(String[] args){
-		Logger.getRootLogger().setLevel(Level.OFF);
+		Configurator.setRootLevel(Level.OFF);
 		
 		LdpTestSuite.addCommonOptions().getOptions().forEach(options::addOption);
 		LdpTestSuite.addEarlOptions().getOptions().forEach(options::addOption);

@@ -17,7 +17,6 @@ import org.w3.ldp.testsuite.annotations.SpecTest.METHOD;
 import org.w3.ldp.testsuite.annotations.SpecTest.STATUS;
 import org.w3.ldp.testsuite.test.LdpTest;
 
-import com.google.common.collect.ImmutableMap;
 import com.jayway.restassured.RestAssured;
 import com.jayway.restassured.specification.RequestSpecification;
 
@@ -476,7 +475,7 @@ public class PagingTest extends LdpTest{
 		if (StringUtils.isNotBlank(auth) && auth.contains(":")) {
 			String[] split = auth.split(":");
 			if (split.length == 2 && StringUtils.isNotBlank(split[0]) && StringUtils.isNotBlank(split[1])) {
-				this.auth = ImmutableMap.of("username", split[0], "password", split[1]);
+				this.auth = Map.of("username", split[0], "password", split[1]);
 			}
 		} else {
 			this.auth = null;

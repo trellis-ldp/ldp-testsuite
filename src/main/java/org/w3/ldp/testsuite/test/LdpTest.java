@@ -12,7 +12,7 @@ import com.jayway.restassured.response.Response;
 import com.jayway.restassured.specification.RequestSpecification;
 
 import org.apache.commons.lang3.StringUtils;
-import org.apache.marmotta.commons.vocabulary.LDP;
+import org.w3.ldp.testsuite.vocab.LDP;
 import org.jboss.resteasy.plugins.delegates.LinkDelegate;
 import org.testng.annotations.BeforeSuite;
 import org.testng.annotations.Optional;
@@ -211,7 +211,7 @@ public abstract class LdpTest {
 		Model model = ModelFactory.createDefaultModel();
 		Resource resource = model.createResource("",
 				model.createResource(DEFAULT_MODEL_TYPE));
-		resource.addProperty(RDF.type, model.createResource(LDP.RDFSource.stringValue()));
+		resource.addProperty(RDF.type, model.createResource(LDP.RDFSource.getURI()));
 		resource.addProperty(
 				model.createProperty("http://example.com/ns#severity"), "High");
 		resource.addProperty(DCTerms.title, "Another bug to test.");

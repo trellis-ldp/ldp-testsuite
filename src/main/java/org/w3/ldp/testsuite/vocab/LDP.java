@@ -1,8 +1,7 @@
 package org.w3.ldp.testsuite.vocab;
 
-import org.openrdf.model.URI;
-import org.openrdf.model.ValueFactory;
-import org.openrdf.model.impl.ValueFactoryImpl;
+import org.apache.jena.rdf.model.Resource;
+import org.apache.jena.rdf.model.ResourceFactory;
 
 /**
  * W3C Linked Data Platform (LDP).
@@ -44,7 +43,7 @@ public class LDP {
 	 *
 	 * @see <a href="http://www.w3.org/ns/ldp#BasicContainer">BasicContainer</a>
 	 */
-	public static final URI BasicContainer;
+	public static final Resource BasicContainer;
 
 	/**
 	 * Container
@@ -58,7 +57,7 @@ public class LDP {
 	 *
 	 * @see <a href="http://www.w3.org/ns/ldp#Container">Container</a>
 	 */
-	public static final URI Container;
+	public static final Resource Container;
 
 	/**
 	 * contains
@@ -69,7 +68,7 @@ public class LDP {
 	 *
 	 * @see <a href="http://www.w3.org/ns/ldp#contains">contains</a>
 	 */
-	public static final URI contains;
+	public static final Resource contains;
 
 	/**
 	 * DirectContainer
@@ -82,7 +81,7 @@ public class LDP {
 	 *
 	 * @see <a href="http://www.w3.org/ns/ldp#DirectContainer">DirectContainer</a>
 	 */
-	public static final URI DirectContainer;
+	public static final Resource DirectContainer;
 
 	/**
 	 * hasMemberRelation
@@ -95,7 +94,7 @@ public class LDP {
 	 *
 	 * @see <a href="http://www.w3.org/ns/ldp#hasMemberRelation">hasMemberRelation</a>
 	 */
-	public static final URI hasMemberRelation;
+	public static final Resource hasMemberRelation;
 
 	/**
 	 * IndirectContainer
@@ -107,7 +106,7 @@ public class LDP {
 	 *
 	 * @see <a href="http://www.w3.org/ns/ldp#IndirectContainer">IndirectContainer</a>
 	 */
-	public static final URI IndirectContainer;
+	public static final Resource IndirectContainer;
 
 	/**
 	 * insertedContentRelation
@@ -120,7 +119,7 @@ public class LDP {
 	 *
 	 * @see <a href="http://www.w3.org/ns/ldp#insertedContentRelation">insertedContentRelation</a>
 	 */
-	public static final URI insertedContentRelation;
+	public static final Resource insertedContentRelation;
 
 	/**
 	 * isMemberOfRelation
@@ -133,7 +132,7 @@ public class LDP {
 	 *
 	 * @see <a href="http://www.w3.org/ns/ldp#isMemberOfRelation">isMemberOfRelation</a>
 	 */
-	public static final URI isMemberOfRelation;
+	public static final Resource isMemberOfRelation;
 
 	/**
 	 * member
@@ -145,7 +144,7 @@ public class LDP {
 	 *
 	 * @see <a href="http://www.w3.org/ns/ldp#member">member</a>
 	 */
-	public static final URI member;
+	public static final Resource member;
 
 	/**
 	 * membershipResource
@@ -160,7 +159,7 @@ public class LDP {
 	 *
 	 * @see <a href="http://www.w3.org/ns/ldp#membershipResource">membershipResource</a>
 	 */
-	public static final URI membershipResource;
+	public static final Resource membershipResource;
 
 	/**
 	 * MemberSubject
@@ -174,7 +173,7 @@ public class LDP {
 	 *
 	 * @see <a href="http://www.w3.org/ns/ldp#MemberSubject">MemberSubject</a>
 	 */
-	public static final URI MemberSubject;
+	public static final Resource MemberSubject;
 
 	/**
 	 * NonRDFSource
@@ -186,7 +185,7 @@ public class LDP {
 	 *
 	 * @see <a href="http://www.w3.org/ns/ldp#NonRDFSource">NonRDFSource</a>
 	 */
-	public static final URI NonRDFSource;
+	public static final Resource NonRDFSource;
 
 	/**
 	 * PreferContainment
@@ -198,7 +197,7 @@ public class LDP {
 	 *
 	 * @see <a href="http://www.w3.org/ns/ldp#PreferContainment">PreferContainment</a>
 	 */
-	public static final URI PreferContainment;
+	public static final Resource PreferContainment;
 
 	/**
 	 * PreferEmptyContainer
@@ -213,7 +212,7 @@ public class LDP {
 	 *
 	 * @see <a href="http://www.w3.org/ns/ldp#PreferEmptyContainer">PreferEmptyContainer</a>
 	 */
-	public static final URI PreferEmptyContainer;
+	public static final Resource PreferEmptyContainer;
 
 	/**
 	 * PreferMembership
@@ -225,7 +224,7 @@ public class LDP {
 	 *
 	 * @see <a href="http://www.w3.org/ns/ldp#PreferMembership">PreferMembership</a>
 	 */
-	public static final URI PreferMembership;
+	public static final Resource PreferMembership;
 
 	/**
 	 * RDFSource
@@ -237,7 +236,7 @@ public class LDP {
 	 *
 	 * @see <a href="http://www.w3.org/ns/ldp#RDFSource">RDFSource</a>
 	 */
-	public static final URI RDFSource;
+	public static final Resource RDFSource;
 
 	/**
 	 * Resource
@@ -249,28 +248,26 @@ public class LDP {
 	 *
 	 * @see <a href="http://www.w3.org/ns/ldp#Resource">Resource</a>
 	 */
-	public static final URI Resource;
+	public static final Resource Resource;
 
 	static {
-		ValueFactory factory = ValueFactoryImpl.getInstance();
-
-		BasicContainer = factory.createURI(LDP.NAMESPACE, "BasicContainer");
-		Container = factory.createURI(LDP.NAMESPACE, "Container");
-		contains = factory.createURI(LDP.NAMESPACE, "contains");
-		DirectContainer = factory.createURI(LDP.NAMESPACE, "DirectContainer");
-		hasMemberRelation = factory.createURI(LDP.NAMESPACE, "hasMemberRelation");
-		IndirectContainer = factory.createURI(LDP.NAMESPACE, "IndirectContainer");
-		insertedContentRelation = factory.createURI(LDP.NAMESPACE, "insertedContentRelation");
-		isMemberOfRelation = factory.createURI(LDP.NAMESPACE, "isMemberOfRelation");
-		member = factory.createURI(LDP.NAMESPACE, "member");
-		membershipResource = factory.createURI(LDP.NAMESPACE, "membershipResource");
-		MemberSubject = factory.createURI(LDP.NAMESPACE, "MemberSubject");
-		NonRDFSource = factory.createURI(LDP.NAMESPACE, "NonRDFSource");
-		PreferContainment = factory.createURI(LDP.NAMESPACE, "PreferContainment");
-		PreferEmptyContainer = factory.createURI(LDP.NAMESPACE, "PreferEmptyContainer");
-		PreferMembership = factory.createURI(LDP.NAMESPACE, "PreferMembership");
-		RDFSource = factory.createURI(LDP.NAMESPACE, "RDFSource");
-		Resource = factory.createURI(LDP.NAMESPACE, "Resource");
+		BasicContainer = ResourceFactory.createResource(LDP.NAMESPACE + "BasicContainer");
+		Container = ResourceFactory.createResource(LDP.NAMESPACE + "Container");
+		contains = ResourceFactory.createResource(LDP.NAMESPACE + "contains");
+		DirectContainer = ResourceFactory.createResource(LDP.NAMESPACE + "DirectContainer");
+		hasMemberRelation = ResourceFactory.createResource(LDP.NAMESPACE + "hasMemberRelation");
+		IndirectContainer = ResourceFactory.createResource(LDP.NAMESPACE + "IndirectContainer");
+		insertedContentRelation = ResourceFactory.createResource(LDP.NAMESPACE + "insertedContentRelation");
+		isMemberOfRelation = ResourceFactory.createResource(LDP.NAMESPACE + "isMemberOfRelation");
+		member = ResourceFactory.createResource(LDP.NAMESPACE + "member");
+		membershipResource = ResourceFactory.createResource(LDP.NAMESPACE + "membershipResource");
+		MemberSubject = ResourceFactory.createResource(LDP.NAMESPACE + "MemberSubject");
+		NonRDFSource = ResourceFactory.createResource(LDP.NAMESPACE + "NonRDFSource");
+		PreferContainment = ResourceFactory.createResource(LDP.NAMESPACE + "PreferContainment");
+		PreferEmptyContainer = ResourceFactory.createResource(LDP.NAMESPACE + "PreferEmptyContainer");
+		PreferMembership = ResourceFactory.createResource(LDP.NAMESPACE + "PreferMembership");
+		RDFSource = ResourceFactory.createResource(LDP.NAMESPACE + "RDFSource");
+		Resource = ResourceFactory.createResource(LDP.NAMESPACE + "Resource");
 	}
 
 	private LDP() {

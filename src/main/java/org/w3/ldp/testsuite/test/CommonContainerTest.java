@@ -181,7 +181,7 @@ public abstract class CommonContainerTest extends RdfSourceTest {
 		checkPreferenceAppliedHeader(response);
 
 		// Assumes the container is not empty.
-		assertTrue(model.contains(model.getResource(containerUri), model.createProperty(LDP.contains.stringValue())),
+		assertTrue(model.contains(model.getResource(containerUri), model.createProperty(LDP.contains.getURI())),
 				"Container does not have containment triples");
 
 		// Ask for a minimal container.
@@ -195,7 +195,7 @@ public abstract class CommonContainerTest extends RdfSourceTest {
 		model = response.as(Model.class, new RdfObjectMapper(containerUri));
 
 		checkPreferenceAppliedHeader(response);
-		assertFalse(model.contains(model.getResource(containerUri), model.createProperty(LDP.contains.stringValue())),
+		assertFalse(model.contains(model.getResource(containerUri), model.createProperty(LDP.contains.getURI())),
 				"Container has containment triples when minimal container was requested");
 
 		// Ask to omit containment triples.
@@ -211,7 +211,7 @@ public abstract class CommonContainerTest extends RdfSourceTest {
 		checkPreferenceAppliedHeader(response);
 
 		// Assumes the container is not empty.
-		assertFalse(model.contains(model.getResource(containerUri), model.createProperty(LDP.contains.stringValue())),
+		assertFalse(model.contains(model.getResource(containerUri), model.createProperty(LDP.contains.getURI())),
 				"Container has containment triples when client requested server omit them");
 	}
 
@@ -283,7 +283,7 @@ public abstract class CommonContainerTest extends RdfSourceTest {
 
 			assertTrue(
 					container.hasProperty(containerModel
-									.createProperty(LDP.contains.stringValue()),
+									.createProperty(LDP.contains.getURI()),
 							containerModel.getResource(location)
 					),
 					"Container <"
@@ -361,19 +361,19 @@ public abstract class CommonContainerTest extends RdfSourceTest {
 				containsLinkHeader(
 						containerAsResource,
 						LINK_REL_TYPE,
-						LDP.BasicContainer.stringValue(),
+						LDP.BasicContainer.getURI(),
 						containerAsResource,
 						response) ||
 				containsLinkHeader(
 						containerAsResource,
 						LINK_REL_TYPE,
-						LDP.DirectContainer.stringValue(),
+						LDP.DirectContainer.getURI(),
 						containerAsResource,
 						response) ||
 				containsLinkHeader(
 						containerAsResource,
 						LINK_REL_TYPE,
-						LDP.IndirectContainer.stringValue(),
+						LDP.IndirectContainer.getURI(),
 						containerAsResource,
 						response),
 				"Resource wrongly advertising itself as a rel='type' of one of the container types."
@@ -455,7 +455,7 @@ public abstract class CommonContainerTest extends RdfSourceTest {
 					containsLinkHeader(
 							location,
 							LINK_REL_TYPE,
-							LDP.RDFSource.stringValue(),
+							LDP.RDFSource.getURI(),
 							location,
 							getResponse
 					),
@@ -650,7 +650,7 @@ public abstract class CommonContainerTest extends RdfSourceTest {
 
 		// Try to modify the ldp:contains triple.
 		Resource containerResource = model.getResource(containerUri);
-		containerResource.addProperty(model.createProperty(LDP.contains.stringValue()),
+		containerResource.addProperty(model.createProperty(LDP.contains.getURI()),
 				model.createResource("#" + System.currentTimeMillis()));
 
 		RequestSpecification putRequest = buildBaseRequestSpecification().contentType(TEXT_TURTLE);
@@ -747,7 +747,7 @@ public abstract class CommonContainerTest extends RdfSourceTest {
 
 		assertFalse(
 				container.hasProperty(containerModel
-								.createProperty(LDP.contains.stringValue()),
+								.createProperty(LDP.contains.getURI()),
 						containerModel.getResource(location)
 				),
 				"The LDPC server must remove the corresponding containment triple when an LDPR is deleted."
@@ -790,7 +790,7 @@ public abstract class CommonContainerTest extends RdfSourceTest {
 				.statusCode(isSuccessful())
 			.when()
 				.get(container).as(Model.class, new RdfObjectMapper(container));
-		assertTrue(m.contains(m.getResource(container), RDF.type, m.getResource(LDP.Container.stringValue())),
+		assertTrue(m.contains(m.getResource(container), RDF.type, m.getResource(LDP.Container.getURI())),
 				"LDPC does not have an rdf:type of ldp:Container");
 	}
 
@@ -868,7 +868,7 @@ public abstract class CommonContainerTest extends RdfSourceTest {
 				containsLinkHeader(
 						location,
 						LINK_REL_TYPE,
-						LDP.NonRDFSource.stringValue(),
+						LDP.NonRDFSource.getURI(),
 						location,
 						getResponse
 				),

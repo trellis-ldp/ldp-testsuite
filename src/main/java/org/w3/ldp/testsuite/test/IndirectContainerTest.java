@@ -85,12 +85,12 @@ public class IndirectContainerTest extends CommonContainerTest {
 				containsLinkHeader(
 						indirectContainer,
 						LINK_REL_TYPE,
-						LDP.IndirectContainer.stringValue(),
+						LDP.IndirectContainer.getURI(),
 						indirectContainer,
 						response
 				),
 				"LDP DirectContainers must advertise their LDP support by exposing a HTTP Link header with a URI matching <"
-						+ LDP.IndirectContainer.stringValue()
+						+ LDP.IndirectContainer.getURI()
 						+ "> and rel='type'"
 		);
 	}
@@ -131,7 +131,7 @@ public class IndirectContainerTest extends CommonContainerTest {
 					.get(indirectContainer);
 		Model containerModel = getResponse.as(Model.class, new RdfObjectMapper(indirectContainer));
 		Resource container = containerModel.getResource(indirectContainer);
-		Property insertedContentRelation = ResourceFactory.createProperty(LDP.insertedContentRelation.stringValue());
+		Property insertedContentRelation = ResourceFactory.createProperty(LDP.insertedContentRelation.getURI());
 		
 		assertTrue(
 				container.hasProperty(insertedContentRelation),
@@ -175,7 +175,7 @@ public class IndirectContainerTest extends CommonContainerTest {
 		skipIfMethodNotAllowed(HttpMethod.POST);
 		
 		if ( insertedContentRelationProperty != null ) {
-			if ( insertedContentRelationProperty.getURI().equals(LDP.MemberSubject.stringValue()) ) {
+			if ( insertedContentRelationProperty.getURI().equals(LDP.MemberSubject.getURI()) ) {
 				throw new SkipException(Thread.currentThread().getStackTrace()[1].getMethodName(),
 						"The indirectContainer's ldp:insertedContentRelation triple has ldp:MemberSubject as the object.",
 						skipLog);
@@ -201,7 +201,7 @@ public class IndirectContainerTest extends CommonContainerTest {
 					.get(indirectContainer);
 		Model containerModel = getResponse.as(Model.class, new RdfObjectMapper(indirectContainer));
 		Resource container = containerModel.getResource(indirectContainer);
-		Property contains = ResourceFactory.createProperty(LDP.contains.stringValue());
+		Property contains = ResourceFactory.createProperty(LDP.contains.getURI());
 		
 		assertTrue(
 				container.hasProperty(contains, containerModel.getResource(location)),
@@ -222,7 +222,7 @@ public class IndirectContainerTest extends CommonContainerTest {
 		
 		Model containerModel = getResponse.as(Model.class, new RdfObjectMapper(indirectContainer));
 		Resource container = containerModel.getResource(indirectContainer);
-		Property insertedContentRelation = containerModel.getProperty(LDP.insertedContentRelation.stringValue());
+		Property insertedContentRelation = containerModel.getProperty(LDP.insertedContentRelation.getURI());
 		
 		if (!container.hasProperty(insertedContentRelation)) return;
 		

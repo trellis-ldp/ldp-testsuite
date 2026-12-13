@@ -1,8 +1,8 @@
 package org.w3.ldp.testsuite.test;
 
-import com.github.jsonldjava.core.JsonLdError;
-import com.github.jsonldjava.core.JsonLdProcessor;
-import com.github.jsonldjava.utils.JsonUtils;
+import com.apicatalog.jsonld.JsonLd;
+import com.apicatalog.jsonld.JsonLdError;
+import com.apicatalog.jsonld.document.JsonDocument;
 import org.apache.jena.rdf.model.Model;
 import org.apache.jena.rdf.model.Property;
 import org.apache.jena.rdf.model.Resource;
@@ -11,7 +11,7 @@ import org.apache.jena.vocabulary.DCTerms;
 import org.apache.jena.vocabulary.RDF;
 import com.jayway.restassured.response.Response;
 import org.apache.http.HttpStatus;
-import org.apache.marmotta.commons.vocabulary.LDP;
+import org.w3.ldp.testsuite.vocab.LDP;
 import org.jboss.resteasy.spi.Failure;
 import org.testng.annotations.Optional;
 import org.testng.annotations.Parameters;
@@ -208,7 +208,7 @@ public abstract class RdfSourceTest extends CommonResourceTest {
 		assertTrue(
 				r.hasProperty(
 						RDF.type,
-						containerModel.createResource(LDP.RDFSource.stringValue())
+						containerModel.createResource(LDP.RDFSource.getURI())
 				),
 				"LDP-RS representation does not have rdf:type ldp:RDFSource");
 	}
@@ -332,8 +332,8 @@ public abstract class RdfSourceTest extends CommonResourceTest {
 				.get(getResourceUri());
 
 		// Make sure it parses as JSON-LD.
-		Object json = JsonUtils.fromInputStream(response.asInputStream());
-		JsonLdProcessor.toRDF(json); // throws JsonLdError if not valid
+		JsonDocument document = JsonDocument.of(response.asInputStream());
+		JsonLd.toRdf(document).base(URI.create(getResourceUri())).get(); // throws JsonLdError if not valid
 	}
 
 	@Test(

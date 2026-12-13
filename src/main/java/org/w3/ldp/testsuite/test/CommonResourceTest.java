@@ -1,6 +1,5 @@
 package org.w3.ldp.testsuite.test;
 
-import com.google.common.collect.ImmutableMap;
 import com.jayway.restassured.RestAssured;
 import com.jayway.restassured.response.Header;
 import com.jayway.restassured.response.Headers;
@@ -90,7 +89,7 @@ public abstract class CommonResourceTest extends LdpTest {
 		if (StringUtils.isNotBlank(auth) && auth.contains(":")) {
 			String[] split = auth.split(":");
 			if (split.length == 2 && StringUtils.isNotBlank(split[0]) && StringUtils.isNotBlank(split[1])) {
-				this.auth = ImmutableMap.of("username", split[0], "password", split[1]);
+				this.auth = Map.of("username", split[0], "password", split[1]);
 			}
 		} else {
 			this.auth = null;
@@ -190,7 +189,7 @@ public abstract class CommonResourceTest extends LdpTest {
 				containsLinkHeader(
 						uri,
 						LINK_REL_TYPE,
-						LDP.Resource.stringValue(),
+						LDP.Resource.getURI(),
 						uri,
 						response
 				),

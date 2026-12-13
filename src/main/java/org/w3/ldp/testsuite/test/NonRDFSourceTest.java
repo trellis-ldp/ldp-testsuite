@@ -5,8 +5,7 @@ import com.jayway.restassured.response.Response;
 import org.apache.commons.io.IOUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.http.HttpStatus;
-import org.apache.marmotta.commons.util.HashUtils;
-import org.apache.marmotta.commons.vocabulary.LDP;
+import org.w3.ldp.testsuite.vocab.LDP;
 import org.testng.Assert;
 import org.testng.annotations.*;
 import org.w3.ldp.testsuite.LdpTestSuite;
@@ -155,7 +154,7 @@ public class NonRDFSourceTest extends CommonResourceTest {
 				.get(container)
 					.body().as(Model.class, new RdfObjectMapper(container));
 
-			assertTrue(model.contains(model.createResource(container), model.createProperty(LDP.contains.stringValue()), model.createResource(response.getHeader(LOCATION))));
+			assertTrue(model.contains(model.createResource(container), model.createProperty(LDP.contains.getURI()), model.createResource(response.getHeader(LOCATION))));
 		} finally {
 			buildBaseRequestSpecification().delete(response.getHeader(LOCATION));
 		}
@@ -180,7 +179,7 @@ public class NonRDFSourceTest extends CommonResourceTest {
 		Response response = postNonRDFSource(slug, file, mimeType);
 		try {
 			// And then check we get the binary back
-			final String expectedMD5 = HashUtils.md5sum(NonRDFSourceTest.class.getResourceAsStream("/" + file));
+			final byte[] expected = IOUtils.toByteArray(NonRDFSourceTest.class.getResourceAsStream("/" + file));
 			final byte[] binary = buildBaseRequestSpecification()
 					.header(ACCEPT, mimeType)
 				.expect()
@@ -190,7 +189,7 @@ public class NonRDFSourceTest extends CommonResourceTest {
 				.when()
 					.get(response.getHeader(LOCATION))
 					.body().asByteArray();
-			assertEquals(expectedMD5, HashUtils.md5sum(binary), "md5sum");
+			assertEquals(binary, expected, "binary content");
 		} finally {
 			buildBaseRequestSpecification().delete(response.getHeader(LOCATION));
 		}
@@ -231,7 +230,7 @@ public class NonRDFSourceTest extends CommonResourceTest {
 					.as(Model.class, new RdfObjectMapper(associatedRdfSource));
 
 			// And the binary too
-			final String expectedMD5 = HashUtils.md5sum(NonRDFSourceTest.class.getResourceAsStream("/" + file));
+			final byte[] expected = IOUtils.toByteArray(NonRDFSourceTest.class.getResourceAsStream("/" + file));
 			final byte[] binary = buildBaseRequestSpecification()
 					.header(ACCEPT, mimeType)
 				.expect()
@@ -241,7 +240,7 @@ public class NonRDFSourceTest extends CommonResourceTest {
 				.when()
 					.get(location)
 					.body().asByteArray();
-			assertEquals(expectedMD5, HashUtils.md5sum(binary), "md5sum");
+			assertEquals(binary, expected, "binary content");
 		} finally {
 			buildBaseRequestSpecification().delete(location);
 		}
@@ -278,7 +277,7 @@ public class NonRDFSourceTest extends CommonResourceTest {
 			Assert.assertTrue(containsLinkHeader(
 					location,
 					LINK_REL_TYPE,
-					LDP.NonRDFSource.stringValue(),
+					LDP.NonRDFSource.getURI(),
 					location,
 					getResponse
 			));
