@@ -11,7 +11,7 @@ import org.apache.jena.vocabulary.DCTerms;
 import org.apache.jena.vocabulary.RDF;
 import com.jayway.restassured.response.Response;
 import org.apache.http.HttpStatus;
-import org.apache.marmotta.commons.vocabulary.LDP;
+import org.w3.ldp.testsuite.vocab.LDP;
 import org.jboss.resteasy.spi.Failure;
 import org.testng.annotations.Optional;
 import org.testng.annotations.Parameters;

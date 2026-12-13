@@ -3,15 +3,15 @@ package org.w3.ldp.testsuite;
 import org.apache.commons.cli.OptionBuilder;
 import org.apache.commons.cli.OptionGroup;
 import org.apache.commons.cli.Options;
-import org.apache.log4j.Level;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.Level;
+import org.apache.logging.log4j.core.config.Configurator;
 
 public class RunLdpTestSuite {
 
 	private static Options options = new Options();
 	
 	public static void main(String[] args) {
-		Logger.getRootLogger().setLevel(Level.OFF);
+		Configurator.setRootLevel(Level.OFF);
 
 		LdpTestSuite.addCommonOptions().getOptions().forEach(options::addOption);
 		LdpTestSuite.addEarlOptions().getOptions().forEach(options::addOption);
