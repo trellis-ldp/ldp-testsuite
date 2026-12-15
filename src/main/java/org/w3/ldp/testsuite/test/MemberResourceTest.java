@@ -1,8 +1,8 @@
 package org.w3.ldp.testsuite.test;
 
 import org.apache.jena.rdf.model.Model;
-import com.jayway.restassured.response.Response;
-import org.apache.http.HttpStatus;
+import io.restassured.response.Response;
+import org.w3.ldp.testsuite.http.HttpStatus;
 import org.testng.annotations.AfterSuite;
 import org.testng.annotations.BeforeSuite;
 import org.testng.annotations.Optional;

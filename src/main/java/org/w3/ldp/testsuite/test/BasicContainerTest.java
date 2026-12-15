@@ -1,6 +1,6 @@
 package org.w3.ldp.testsuite.test;
 
-import com.jayway.restassured.response.Response;
+import io.restassured.response.Response;
 import org.testng.annotations.AfterSuite;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Optional;

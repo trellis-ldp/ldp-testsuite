@@ -24,10 +24,9 @@ import org.hamcrest.BaseMatcher;
 import org.hamcrest.CustomTypeSafeMatcher;
 import org.hamcrest.Description;
 import org.hamcrest.Matcher;
-import org.jboss.resteasy.plugins.delegates.LinkDelegate;
 import org.w3.ldp.testsuite.http.MediaTypes;
 
-import javax.ws.rs.core.Link;
+import jakarta.ws.rs.core.Link;
 
 /**
  * Matcher collection to work with HttpHeaders.
@@ -35,6 +34,9 @@ import javax.ws.rs.core.Link;
 public class HeaderMatchers {
 
 	private static final Pattern TURTLE_REGEX = Pattern.compile("^" + MediaTypes.TEXT_TURTLE + "\\s*(;|$)");
+	// JSON-LD 1.1 responses may carry media type parameters, such as profile
+	private static final Pattern JSON_LD_REGEX = Pattern.compile("^(" + Pattern.quote(MediaTypes.APPLICATION_LD_JSON)
+			+ "|" + MediaTypes.APPLICATION_JSON + ")\\s*(;|$)", Pattern.CASE_INSENSITIVE);
 	/**
 	 * Regular expression matching valid ETag values.
 	 *
@@ -75,7 +77,7 @@ public class HeaderMatchers {
 		return new CustomTypeSafeMatcher<String>(String.format("a Link-Header to <%s> with rel='%s'", uri, rel)) {
 			@Override
 			protected boolean matchesSafely(String item) {
-				return expected.equals(new LinkDelegate().fromString(item));
+				return expected.equals(Link.valueOf(item));
 			}
 		};
 	}
@@ -109,7 +111,7 @@ public class HeaderMatchers {
 		return new CustomTypeSafeMatcher<String>("application/ld+json") {
 			@Override
 			protected boolean matchesSafely(String item) {
-				return item.equals(MediaTypes.APPLICATION_LD_JSON) || item.equals(MediaTypes.APPLICATION_JSON);
+				return JSON_LD_REGEX.matcher(item).find();
 			}
 		};
 	}

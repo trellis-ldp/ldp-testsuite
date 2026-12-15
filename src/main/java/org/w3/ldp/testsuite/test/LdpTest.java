@@ -7,20 +7,19 @@ import org.apache.jena.rdf.model.Resource;
 import org.apache.jena.util.ResourceUtils;
 import org.apache.jena.vocabulary.DCTerms;
 import org.apache.jena.vocabulary.RDF;
-import com.jayway.restassured.response.Header;
-import com.jayway.restassured.response.Response;
-import com.jayway.restassured.specification.RequestSpecification;
+import io.restassured.http.Header;
+import io.restassured.response.Response;
+import io.restassured.specification.RequestSpecification;
 
 import org.apache.commons.lang3.StringUtils;
 import org.w3.ldp.testsuite.vocab.LDP;
-import org.jboss.resteasy.plugins.delegates.LinkDelegate;
 import org.testng.annotations.BeforeSuite;
 import org.testng.annotations.Optional;
 import org.testng.annotations.Parameters;
 import org.w3.ldp.testsuite.LdpTestSuite;
 import org.w3.ldp.testsuite.mapper.RdfObjectMapper;
 
-import javax.ws.rs.core.Link;
+import jakarta.ws.rs.core.Link;
 
 import java.io.*;
 import java.net.URI;
@@ -188,7 +187,7 @@ public abstract class LdpTest {
 	public static final String MANUAL = "MANUAL";
 
 	/**
-	 * Build a base RestAssured {@link com.jayway.restassured.specification.RequestSpecification}.
+	 * Build a base RestAssured {@link io.restassured.specification.RequestSpecification}.
 	 *
 	 * @return RestAssured Request Specification
 	 */
@@ -292,7 +291,7 @@ public abstract class LdpTest {
 		List<Header> linkHeaders = response.getHeaders().getList(LINK);
 		for (Header linkHeader : linkHeaders) {
 			for (String s : splitLinks(linkHeader)) {
-				Link nextLink = new LinkDelegate().fromString(s);
+				Link nextLink = Link.valueOf(s);
 				if (relation.equals(nextLink.getRel())) {
 					String actualLinkUri = resolveIfRelative(requestUri, nextLink.getUri());
 					if (linkMatchesContext(linkContext, requestUri, nextLink) &&
@@ -327,7 +326,7 @@ public abstract class LdpTest {
 		List<Header> linkHeaders = response.getHeaders().getList(LINK);
 		for (Header header : linkHeaders) {
 			for (String s : splitLinks(header)) {
-				Link l = new LinkDelegate().fromString(s);
+				Link l = Link.valueOf(s);
 				if (relation.equals(l.getRel()) &&
 						linkMatchesContext(linkContext, requestUri, l)) {
 					return resolveIfRelative(requestUri, l.getUri());
@@ -348,7 +347,7 @@ public abstract class LdpTest {
 	 *		 {@code "<http://example.com/bt/bug432>; rel=related"})
 	 * @see <a href="http://tools.ietf.org/html/rfc5988#page-7">RFC 5988: The Link Header Field</a>
 	 */
-	// LinkDelegate doesn't handle this for us
+	// Link doesn't handle this for us
 	protected List<String> splitLinks(Header linkHeader) {
 		final ArrayList<String> links = new ArrayList<>();
 		final String value = linkHeader.getValue();
