@@ -1,6 +1,6 @@
 package org.w3.ldp.paging.testsuite.tests;
 
-import static com.jayway.restassured.config.LogConfig.logConfig;
+import static io.restassured.config.LogConfig.logConfig;
 
 import java.io.IOException;
 import java.io.PrintStream;
@@ -17,8 +17,8 @@ import org.w3.ldp.testsuite.annotations.SpecTest.METHOD;
 import org.w3.ldp.testsuite.annotations.SpecTest.STATUS;
 import org.w3.ldp.testsuite.test.LdpTest;
 
-import com.jayway.restassured.RestAssured;
-import com.jayway.restassured.specification.RequestSpecification;
+import io.restassured.RestAssured;
+import io.restassured.specification.RequestSpecification;
 
 public class PagingTest extends LdpTest{
 	

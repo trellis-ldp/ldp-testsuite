@@ -1,8 +1,7 @@
 package org.w3.ldp.testsuite.matcher;
 
-import org.apache.http.HttpStatus;
+import org.w3.ldp.testsuite.http.HttpStatus;
 import org.hamcrest.Description;
-import org.hamcrest.Factory;
 import org.hamcrest.Matcher;
 import org.hamcrest.TypeSafeMatcher;
 
@@ -18,7 +17,6 @@ public class HttpStatusNotFoundOrGoneMatcher extends TypeSafeMatcher<Integer> {
 		return status == HttpStatus.SC_NOT_FOUND || status == HttpStatus.SC_GONE;
 	}
 
-	@Factory
 	public static Matcher<Integer> isNotFoundOrGone() {
 		return new HttpStatusNotFoundOrGoneMatcher();
 	}

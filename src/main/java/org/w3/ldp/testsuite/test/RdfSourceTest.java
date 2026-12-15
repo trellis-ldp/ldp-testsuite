@@ -9,10 +9,9 @@ import org.apache.jena.rdf.model.Resource;
 import org.apache.jena.rdf.model.StmtIterator;
 import org.apache.jena.vocabulary.DCTerms;
 import org.apache.jena.vocabulary.RDF;
-import com.jayway.restassured.response.Response;
-import org.apache.http.HttpStatus;
+import io.restassured.response.Response;
+import org.w3.ldp.testsuite.http.HttpStatus;
 import org.w3.ldp.testsuite.vocab.LDP;
-import org.jboss.resteasy.spi.Failure;
 import org.testng.annotations.Optional;
 import org.testng.annotations.Parameters;
 import org.testng.annotations.Test;
@@ -32,7 +31,7 @@ import java.net.URISyntaxException;
 
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.not;
-import static org.hamcrest.text.IsEmptyString.isEmptyOrNullString;
+import static org.hamcrest.Matchers.emptyOrNullString;
 import static org.testng.Assert.*;
 import static org.w3.ldp.testsuite.http.HttpHeaders.*;
 import static org.w3.ldp.testsuite.http.MediaTypes.TEXT_TURTLE;
@@ -540,7 +539,7 @@ public abstract class RdfSourceTest extends CommonResourceTest {
 
 	protected void expectPut4xxResponseBody(String invalidProp) {
 		Response putResponse = expectPut4xxStatus(invalidProp);
-		assertThat(putResponse.body().asString(), not(isEmptyOrNullString()));
+		assertThat(putResponse.body().asString(), not(emptyOrNullString()));
 	}
 
 	/**
@@ -607,7 +606,7 @@ public abstract class RdfSourceTest extends CommonResourceTest {
 						"Skipping test because the PUT failed. The server may have restrictions on its content.",
 						skipLog);
 			} else {
-				throw new Failure("Unable to do simple update on resource, received code: "+response.getStatusLine());
+				throw new AssertionError("Unable to do simple update on resource, received code: "+response.getStatusLine());
 			}
 		}
 

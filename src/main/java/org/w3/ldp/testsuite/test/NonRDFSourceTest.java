@@ -1,10 +1,10 @@
 package org.w3.ldp.testsuite.test;
 
 import org.apache.jena.rdf.model.Model;
-import com.jayway.restassured.response.Response;
+import io.restassured.response.Response;
 import org.apache.commons.io.IOUtils;
 import org.apache.commons.lang3.StringUtils;
-import org.apache.http.HttpStatus;
+import org.w3.ldp.testsuite.http.HttpStatus;
 import org.w3.ldp.testsuite.vocab.LDP;
 import org.testng.Assert;
 import org.testng.annotations.*;
@@ -151,7 +151,8 @@ public class NonRDFSourceTest extends CommonResourceTest {
 				.expect()
 					.statusCode(HttpStatus.SC_OK)
 					.contentType(HeaderMatchers.isTurtleCompatibleContentType())
-				.get(container)
+				.when()
+					.get(container)
 					.body().as(Model.class, new RdfObjectMapper(container));
 
 			assertTrue(model.contains(model.createResource(container), model.createProperty(LDP.contains.getURI()), model.createResource(response.getHeader(LOCATION))));
